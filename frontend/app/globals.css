@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 48%;
+  }
+}
+
+@layer components {
+  .math-display {
+    @apply bg-slate-800/50 p-6 rounded-xl border border-purple-500/20 
+           shadow-lg backdrop-blur-sm overflow-x-auto my-4;
+  }
+  
+  .chat-message-user {
+    @apply bg-gradient-to-r from-purple-600 to-blue-600 text-white 
+           rounded-2xl rounded-tr-none p-4 max-w-[80%] ml-auto shadow-lg;
+  }
+  
+  .chat-message-assistant {
+    @apply bg-slate-800/90 text-white rounded-2xl rounded-tl-none 
+           p-4 max-w-[80%] shadow-lg border border-purple-500/30;
+  }
+  
+  .nd-badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium
+           bg-gradient-to-r from-purple-600 to-blue-600 text-white;
+  }
+  
+  .visualization-container {
+    @apply bg-slate-900/90 rounded-xl p-4 border border-purple-500/30 
+           shadow-2xl backdrop-blur-sm;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-slate-800/50;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gradient-to-b from-purple-600 to-blue-600 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply from-purple-500 to-blue-500;
+}
+
+/* KaTeX customization */
+.katex {
+  @apply text-purple-300 !important;
+  font-size: 1.1em !important;
+}
+
+.katex-display {
+  @apply my-4 overflow-x-auto overflow-y-hidden py-2;
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.float-animation {
+  animation: float 3s ease-in-out infinite;
+}
